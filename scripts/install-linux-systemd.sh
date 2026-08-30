@@ -102,16 +102,18 @@ echo "==> Estado"
 systemctl --user --no-pager status "$SERVICO" | head -12 || true
 
 echo
-echo "==> Checagem"
-if curl -fsS "http://${HOST}:${PORT}/api/health" > /dev/null 2>&1; then
-  curl -fsS "http://${HOST}:${PORT}/api/health"
+echo "==> Varredura de segurança"
+bash "$RAIZ/scripts/security-scan.sh" || echo "    (a varredura apontou problemas — veja acima)"
+
+echo
+echo "==> Checagem da instalação"
+# Não aborta o script: o serviço pode estar de pé mesmo com a leitura em demo,
+# e o relatório do check já diz exatamente o que corrigir.
+HOST="$HOST" PORT="$PORT" node "$RAIZ/scripts/check.mjs" || {
   echo
-  echo
-  echo "Torre no ar: http://${HOST}:${PORT}"
-else
-  echo "A Torre ainda não respondeu. Veja os logs com:"
+  echo "A checagem apontou problemas. Logs do serviço:"
   echo "  journalctl --user -u ${SERVICO} -n 50 --no-pager"
-fi
+}
 
 echo
 echo "Comandos úteis:"

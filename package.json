@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "build:node": "node scripts/build-node.mjs",
     "start": "node .output/server/index.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.mjs",
+    "check:security": "bash scripts/security-scan.sh"
   },
   "overrides": {
     "rolldown": "1.2.1"

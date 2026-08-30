@@ -36,6 +36,15 @@ bash scripts/install-local.sh
 ## Como saber se conectou
 
 ```bash
+npm run check
+```
+
+Ela valida saúde, modo, agentes mapeados e formato do payload, e termina em
+`ok:` ou lista o que está errado. O instalador já roda isso no final.
+
+Para o dado cru:
+
+```bash
 curl -s localhost:3021/api/health
 ```
 
@@ -51,6 +60,13 @@ o que é real e o que é exemplo. A tela **Status do sistema** mostra o mesmo
 diagnóstico de forma visual.
 
 ---
+
+## Documentação
+
+| Documento | Para quê |
+|---|---|
+| [`docs/INSTALL_PROMPT.md`](docs/INSTALL_PROMPT.md) | Prompt pronto para o seu agente instalar sozinho |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Como a leitura do OpenClaw funciona por dentro |
 
 ## Configuração
 
@@ -129,9 +145,14 @@ OPENCLAW_STATE_DIR=/caminho/para/fixture npm run dev
 Antes de commitar:
 
 ```bash
-npx tsc --noEmit
-NITRO_PRESET=node-server npm run build
+npm run typecheck
+npm run build:node
+npm run check:security
 ```
+
+`check:security` procura segredos, caminhos de máquina pessoal, `.env`
+versionado, ticker real da B3 nos dados de demonstração e vulnerabilidade
+alta/crítica nas dependências.
 
 ### Stack
 
